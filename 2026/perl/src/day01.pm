@@ -1,11 +1,11 @@
 package Day01;
 
 use Data::Dumper;
-use feature qw/say/;
+use feature        qw/say/;
 use File::Basename qw/dirname/;
-use Cwd qw/abs_path/;
+use Cwd            qw/abs_path/;
 
-my $dir = dirname(__FILE__);
+my $dir      = dirname(__FILE__);
 my $dataFile = abs_path("$dir/../data/day01.txt");
 
 sub part01 {
@@ -13,9 +13,9 @@ sub part01 {
 
     # Process file
     open my $info, $dataFile or die "Could not open $dataFile: $!";
-    while( my $line = <$info>)  {
+    while ( my $line = <$info> ) {
         chomp $line;
-        if (! exists $counter{$line}) {
+        if ( !exists $counter{$line} ) {
             $counter{$line} = 0;
         }
         $counter{$line}++;
@@ -36,9 +36,9 @@ sub part02 {
 
     # Process file
     open my $info, $dataFile or die "Could not open $dataFile: $!";
-    while( my $line = <$info>)  {
+    while ( my $line = <$info> ) {
         chomp $line;
-        if (! exists $counter{$line}) {
+        if ( !exists $counter{$line} ) {
             $counter{$line} = 0;
         }
         $counter{$line}++;
