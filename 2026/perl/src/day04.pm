@@ -4,6 +4,7 @@ use Data::Dumper;
 use feature        qw/say/;
 use File::Basename qw/dirname/;
 use Cwd            qw/abs_path/;
+use File::Slurp;
 
 my $dir      = dirname(__FILE__);
 my $dataFile = abs_path("$dir/../data/day04.txt");
@@ -42,9 +43,8 @@ sub part01 {
         # Find the shortest repeating substring in our barcode
         # The shortest substring length is the total unique colours
         my @uniqueColors = uniq( grep { $_ ne "?" } @barcode );
-        my $match        = 0;
         my $subStringLen = scalar @uniqueColors;
-        while ( !$match && $subStringLen <= scalar @barcode ) {
+        while ( $subStringLen <= scalar @barcode ) {
             my $subString = join "", @barcode[ 0 .. $subStringLen - 1 ];
 
             # Repeat our chunk until it's as long as the barcode we're comparing to
@@ -73,16 +73,15 @@ sub part01 {
 
                     # Failed
                     $subStringMatch = 0;
-                    next;
+                    last;
                 }
 
                 $subStringIdx++;
             }
 
             if ($subStringMatch) {
-                $match = 1;
                 $totalOps += $subStringLen;
-                next;
+                last;
             }
 
             $subStringLen++;
